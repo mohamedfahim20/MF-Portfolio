@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #09251B;
+  --color-pine: #103526;
+  --color-moss: #153F2E;
+  --color-mint: #A5E6B5;
+  --color-leaf: #5CBA7B;
+  --color-sage: #B8C9BE;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-forest font-sans text-white antialiased;
+  overflow-x: clip;
+  background-image:
+    radial-gradient(60rem 40rem at 90% -5%, rgb(92 186 123 / .16), transparent 60%),
+    radial-gradient(45rem 35rem at -10% 55%, rgb(21 63 46 / .9), transparent 65%);
+  background-attachment: scroll;
+}
+::selection { background: #A5E6B5; color: #09251B; }
+:focus-visible { outline: 2px solid #A5E6B5; outline-offset: 3px; }
+
+.dots {
+  background-image: radial-gradient(rgb(165 230 181 / .13) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+.glass {
+  @apply rounded-3xl border border-leaf/30 bg-moss/55 backdrop-blur-md;
+}
+.lift { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.lift:hover { transform: translateY(-4px); border-color: rgb(165 230 181 / .7); box-shadow: 0 18px 40px -22px rgb(92 186 123 / .6); }
+
+.btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-300 cursor-pointer;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-solid { @apply bg-mint text-forest hover:bg-white; }
+.btn-line { @apply border border-leaf/60 text-white hover:border-mint hover:bg-mint/10; }
+.btn-off { @apply border border-dashed border-leaf/40 text-sage; }
+
+.field {
+  @apply w-full rounded-2xl border border-leaf/35 bg-forest/60 px-4 py-3 text-base text-white placeholder:text-sage/60 transition-colors focus:border-mint;
+}
+.field[aria-invalid="true"] { border-color: #ffb4a8; }
+
+.orbit { animation: spin 38s linear infinite; }
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.loader-line { animation: load .9s ease-in-out both; transform-origin: left; }
+@keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+dialog.lightbox { margin: auto; max-width: min(72rem, 94vw); max-height: 92dvh; width: 100%; background: transparent; color: white; padding: 0; }
+dialog.lightbox-fullscreen { max-width: 96vw; max-height: 96dvh; }
+dialog.lightbox::backdrop { background: rgb(4 18 13 / .9); backdrop-filter: blur(6px); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
